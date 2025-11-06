@@ -14,7 +14,7 @@ PPO: Algorithm and Implementation Details
 
 # PPO
 
-PPO as proposed in [[[1](https://arxiv.org/pdf/1707.06347)](https://arxiv.org/pdf/1707.06347)], is a family of policy gradient methods in reinforcement learning. It alternates between s**ampling data** by interacting with the environment and **optimizing a surrogate objective** using stochastic gradient ascent.
+PPO as proposed in [[1](https://arxiv.org/pdf/1707.06347)], is a family of policy gradient methods in reinforcement learning. It alternates between s**ampling data** by interacting with the environment and **optimizing a surrogate objective** using stochastic gradient ascent.
 
 ### Its Type:
 
