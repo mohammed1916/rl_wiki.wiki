@@ -42,6 +42,22 @@ Clipped Surrogate Objective | Limits the extent to which the new policy can diff
 Total PPO Loss | Combines policy, value, and entropy losses into one objective. | $( L^{TOTAL} = -L^{CLIP} + c_1 L^{VF} - c_2 S[\pi_\theta] )$ | Balances learning (policy), accuracy (value function), and exploration (entropy).
 
 
+### Variable Definitions
+| **Symbol**                                | **Meaning**                                                                          |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ |
+| $s_t$                                     | State observed at time step $t$                                                      |
+| $a_t$                                     | Action taken at time step $t$                                                        |
+| $r_t$                                     | Reward received after taking action $a_t$ in state $s_t$                             |
+| $\pi_\theta(a_t \mid s_t)$                | Probability of taking action $a_t$ under the current policy with parameters $\theta$ |
+| $\pi_{\theta_{\text{old}}}(a_t \mid s_t)$ | Probability of taking action $a_t$ under the previous (old) policy                   |
+| $V(s_t)$                                  | Estimated value function for state $s_t$                                             |
+| $\gamma$                                  | Discount factor controlling how much future rewards are valued                       |
+| $\lambda$                                 | GAE parameter controlling bias-variance trade-off                                    |
+| $\epsilon$                                | Clipping hyperparameter that limits policy update range (usually $0.1$–$0.3$)        |
+| $c_1, c_2$                                | Coefficients for value loss and entropy regularization respectively                  |
+| $S[\pi_\theta]$                           | Entropy of the policy, encouraging exploration                                       |
+| $L^{VF}$                                  | Value function loss measuring error between predicted and actual returns             |
+
 
 **Mini-Batch Updates:** Instead of updating the policy after each individual interaction, PPO collects a batch of experiences (trajectories) and performs multiple gradient steps using mini-batches from this collected data. This improves sample efficiency and stability 
 and learning speed.
