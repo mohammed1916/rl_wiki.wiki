@@ -89,6 +89,33 @@ and learning speed.
 | **Mini-batch Size** | Size of each mini-batch when splitting the rollout batch for updates. | `64` to `512` | Affects gradient noise and training stability. |
 
 
+# Evaluation
+
+## Evaluation Metrics
+| Metric                                      | Description                                                                    | Formula / Example                                            |              |                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------ | ------------ | ------------------ |
+| **Average Episodic Reward**                 | Mean cumulative return across agents and episodes.                             | $\bar{R} = \frac{1}{N}\sum_{i=1}^{N} R_i$                    |              |                    |
+| **Team Reward (Cooperative Setting)**       | Shared reward measuring group performance (e.g., total payoff).                | $R_{\text{team}} = \sum_{i=1}^{N} R_i$                       |              |                    |
+| **Individual Reward (Competitive Setting)** | Separate reward for each agent; used to track fairness or dominance.           | $R_i$ per agent                                              |              |                    |
+| **Win Rate / Success Rate**                 | Fraction of episodes where the agent (or team) meets the objective.            | $\text{WinRate} = \frac{\text{Wins}}{\text{Total Episodes}}$ |              |                    |
+| **Policy Stability (KL Divergence)**        | Measures how much the new policy deviates from the old one.                    | $D_{\text{KL}}(\pi_{\text{old}}                              |              | \pi_{\text{new}})$ |
+| **Entropy (Exploration Measure)**           | Reflects how stochastic the policy is.                                         | $H(\pi) = -\sum_a \pi(a                                      | s)\log \pi(a | s)$                |
+| **Cooperation / Competition Index**         | Quantifies coordination level or adversarial intensity.                        | Correlation of rewards or joint Q-values                     |              |                    |
+| **Sample Efficiency**                       | Measures how quickly the policy improves with training steps.                  | Improvement in $\bar{R}$ vs. steps                           |              |                    |
+| **Convergence Stability**                   | Variance of episodic rewards over time; smaller variance → stable convergence. | $\text{Var}(R_t)$                                            |              |                    |
+
+
+## Scenarios
+
+The above mentioned evauation metrics will be typically implemented in the following scenarios:
+
+| Setting                                                  | Description                                                                                                 | Typical PPO Variant     |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------- |
+| **Independent PPO (IPPO)**                               | Each agent runs its own PPO independently, treating others as part of the environment.                      | Independent PPO         |
+| **Centralized Training, Decentralized Execution (CTDE)** | Agents are trained jointly with shared information (like global states) but act independently at test time. | MAPPO (Multi-Agent PPO) |
+| **Fully Centralized PPO**                                | One centralized PPO policy controls all agents jointly.                                                     | Centralized PPO         |
+
+
 
 # References
 
