@@ -128,15 +128,16 @@ Using Plotly, the logged 3d points can be visualised based on time:
 
 The evaluation metrics can also be visualised with time for PPO 
 
-![alt text](assets/ppo/metrics_vis.gif)
+![metrics_vis](https://github.com/user-attachments/assets/a1d1367a-fa93-4410-b0d5-7d59fab0b462)
+
 
 Sample Episode visualisation html can be found here: [html](ppo/PPO.html)
 
 Also we can visulise multiple graphs while having the trajectory visualisation for debugging
-![alt text](assets/ppo/subplot.gif)
 
-and also generate seprate graph if needed:
-![alt text](assets/ppo/sep_graph.png)
+<img width="2482" height="1525" alt="sep_graph" src="https://github.com/user-attachments/assets/9e6465fb-2024-456a-9892-89f4d78ae036" />
+
+and also generate seprate graph if needed
 
 # References
 
