@@ -132,6 +132,12 @@ The evaluation metrics can also be visualised with time for PPO
 
 Sample Episode visualisation html can be found here: [html](ppo/PPO.html)
 
+Also we can visulise multiple graphs while having the trajectory visualisation for debugging
+![alt text](assets/ppo/subplot.gif)
+
+and also generate seprate graph if needed:
+![alt text](assets/ppo/sep_graph.png)
+
 # References
 
 [1] https://arxiv.org/pdf/1707.06347
