@@ -59,8 +59,8 @@ Total PPO Loss | Combines policy, value, and entropy losses into one objective. 
 | $L^{VF}$                                  | Value function loss measuring error between predicted and actual returns             |
 
 
-**Mini-Batch Updates:** Instead of updating the policy after each individual interaction, PPO collects a batch of experiences (trajectories) and performs multiple gradient steps using mini-batches from this collected data. This improves sample efficiency and stability 
-and learning speed.
+**Processs with Mini-Batch Updates:** Instead of updating the policy after each individual interaction, PPO collects a batch of experiences (trajectories) and performs multiple gradient steps using mini-batches from this collected data. This improves sample efficiency and stability 
+and learning speed. The process with PPO is al follows:
 
 | **Aspect** | **Single-Agent PPO** | **Multi-Agent PPO (MAPPO)** | **Description / Benefit** |
 | --- | --- | --- | --- |
@@ -116,6 +116,20 @@ The above mentioned evauation metrics will be typically implemented in the follo
 | **Fully Centralized PPO**                                | One centralized PPO policy controls all agents jointly.                                                     | Centralized PPO         |
 
 
+# Trajectory Visualisation
+
+Using Plotly, the logged 3d points can be visualised based on time:
+
+![alt text](assets/ppo/Visualisation_in_plotly3d.gif)
+
+
+# Evaluation Metrics Visualisation
+
+The evaluation metrics can also be visualised with time for PPO 
+
+![alt text](assets/ppo/metrics_vis.gif)
+
+Sample Episode visualisation html can be found here: [html](ppo/PPO.html)
 
 # References
 
