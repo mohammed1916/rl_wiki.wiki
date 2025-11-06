@@ -23,6 +23,7 @@ PPO as proposed in [[[1](https://arxiv.org/pdf/1707.06347)](https://arxiv.org/pd
 **Actor-Critic Architecture:** 
 
 PPO typically employs an actor-critic architecture, where: 
+
 **Actor:** This network determines the actions the agent takes based on the current state. It outputs probabilities for each action (for discrete action spaces) or parameters for a distribution (for continuous action spaces). 
 
 **Critic:** This network estimates the value of each state, providing a measure of how "good" a state is. This value estimation helps guide the actor's learning by indicating which actions lead to more favorable states. 
@@ -30,6 +31,17 @@ PPO typically employs an actor-critic architecture, where:
 **Advantage Estimation:** PPO utilizes advantage estimation to evaluate the quality of actions. The advantage is a measure of how much better a specific action is compared to the average action in a given state. This helps in making more informed policy updates. 
 
 **Clipped Surrogate Objective:** PPO's core innovation lies in its clipped surrogate objective function. This function prevents the new policy from deviating too significantly from the old policy during updates, promoting stability and preventing drastic performance drops. This "clipping" is controlled by a hyperparameter, epsilon (ϵepsilon𝜖).
+
+
+Concept | Intuitive Meaning | Key Formula | Purpose / Effect in PPO
+-- | -- | -- | --
+Advantage Estimation (Aₜ) | Measures how much better an action is compared to what’s normally expected in that state. If positive, the action performed better than average; if negative, it was worse. | $( A_t = \delta_t + (\gamma \lambda) A_{t+1} )$, where $( \delta_t = r_t + \gamma V(s_{t+1}) - V(s_t) )$ | Helps the policy learn which actions were actually better than expected, making updates more meaningful.
+Generalized Advantage Estimation (GAE) | A smoothed version of the advantage that blends short- and long-term feedback. | $( A_t = \sum_{l=0}^{\infty} (\gamma \lambda)^l \delta_{t+l} )$ | Reduces noise in advantage computation, improving stability and convergence.
+Probability Ratio (rₜ) | Compares how likely the new policy is to take an action compared to the old policy. | $( r_t = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)} )$ | If ( r_t > 1 ), the new policy increases the probability of that action; if ( r_t < 1 ), it decreases it.
+Clipped Surrogate Objective | Limits the extent to which the new policy can differ from the old one. If the new policy changes too much, the objective is “clipped.” | $( L^{CLIP} = \mathbb{E}[\min(r_t A_t, \text{clip}(r_t, 1-\epsilon, 1+\epsilon)A_t)] )$ | Prevents sudden, destabilizing jumps in policy updates, keeping training stable.
+Total PPO Loss | Combines policy, value, and entropy losses into one objective. | $( L^{TOTAL} = -L^{CLIP} + c_1 L^{VF} - c_2 S[\pi_\theta] )$ | Balances learning (policy), accuracy (value function), and exploration (entropy).
+
+
 
 **Mini-Batch Updates:** Instead of updating the policy after each individual interaction, PPO collects a batch of experiences (trajectories) and performs multiple gradient steps using mini-batches from this collected data. This improves sample efficiency and stability 
 and learning speed.
