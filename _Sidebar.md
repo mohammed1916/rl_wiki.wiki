@@ -1,4 +1,4 @@
-* [Home](Home.md)
+* [[Home]]
 * Reports
-	* [PPO](Reports/PPO.md)
+	* [[Reports/PPO|PPO]]
 
