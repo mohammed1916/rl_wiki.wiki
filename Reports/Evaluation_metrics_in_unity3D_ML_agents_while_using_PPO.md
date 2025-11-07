@@ -76,6 +76,10 @@ public class PPOAgent : Agent
 }
 ```
 
+I choosed [2] https://github.com/mohammed1916/unity-hide-and-seek.git for implementing PPO.
+
+
+
 Notes on `StatsRecorder`:
 - `Academy.Instance.StatsRecorder.Add(string key, float value)` records scalars that the Python trainer (mlagents-learn) will aggregate and log to TensorBoard under the `key` namespace.
 - Choose consistent metric keys, e.g. `Episode/Reward`, `Episode/Length`, `Episode/Success`.
@@ -343,6 +347,7 @@ https://github.com/user-attachments/assets/ffb0c315-3eca-497a-9726-7e2a204ba046
 # References
 
 [1] https://github.com/mohammed1916/ml-agents/blob/2335e6fd5fb29f738548dba6ceea555f092a1412/docs/Training-ML-Agents.md
+[2] https://github.com/mohammed1916/unity-hide-and-seek.git
 ---
 
 End of Report for 07-11-2025
