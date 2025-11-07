@@ -99,30 +99,124 @@ Example workflow to run and view metrics:
 
 ```powershell
 # Start training (from project folder containing trainer_config)
-mlagents-learn trainer_config.yaml --run-id=ppo_test --env=Build/YourEnv
+mlagents-learn config/ppo_trainer.yaml --run-id=run2 --train --no-graphicsmlagents-learn config/ppo_trainer.yaml --run-id=run2 --train --no-graphics
+C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\torch_utils\torch.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\Users\BBBS-AI-01\.conda\envs\py10\lib\site-packages\torch\__init__.py:1236: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\tensor\python_tensor.cpp:436.)    
+  _C._set_default_tensor_type(t)
 
-# In another shell, start tensorboard pointed to results
-tensorboard --logdir results
+            ┐  ╖
+        ╓╖╬│╡  ││╬╖╖
+    ╓╖╬│││││┘  ╬│││││╬╖
+ ╖╬│││││╬╜        ╙╬│││││╖╖                               ╗╗╗
+ ╬╬╬╬╖││╦╖        ╖╬││╗╣╣╣╬      ╟╣╣╬    ╟╣╣╣             ╜╜╜  ╟╣╣
+ ╬╬╬╬╬╬╬╬╖│╬╖╖╓╬╪│╓╣╣╣╣╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╒╣╣╖╗╣╣╣╗   ╣╣╣ ╣╣╣╣╣╣ ╟╣╣╖   ╣╣╣
+ ╬╬╬╬┐  ╙╬╬╬╬│╓╣╣╣╝╜  ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╣╙ ╙╣╣╣  ╣╣╣ ╙╟╣╣╜╙  ╫╣╣  ╟╣╣
+ ╬╬╬╬┐     ╙╬╬╣╣      ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣     ╣╣╣┌╣╣╜
+ ╬╬╬╜       ╬╬╣╣      ╙╝╣╣╬      ╙╣╣╣╗╖╓╗╣╣╣╜ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣╦╓    ╣╣╣╣╣
+ ╙   ╓╦╖    ╬╬╣╣   ╓╗╗╖            ╙╝╣╣╣╣╝╜   ╘╝╝╜   ╝╝╝  ╝╝╝   ╙╣╣╣    ╟╣╣╣
+   ╩╬╬╬╬╬╬╦╦╬╬╣╣╗╣╣╣╣╣╣╣╝                                             ╫╣╣╣╣
+      ╙╬╬╬╬╬╬╬╣╣╣╣╣╣╝╜
+          ╙╬╬╬╣╣╣╜
+             ╙
+
+ Version information:
+  ml-agents: 0.30.0,
+  ml-agents-envs: 0.30.0,
+  Communicator API: 1.5.0,
+  PyTorch: 2.6.0+cu124
+[WARNING] The --train option has been deprecated. Train mode is now the default. Use --inference to run in inference mode.
+C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\torch_utils\torch.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\Users\BBBS-AI-01\.conda\envs\py10\lib\site-packages\torch\__init__.py:1236: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\tensor\python_tensor.cpp:436.)
+  _C._set_default_tensor_type(t)
+[INFO] Listening on port 5004. Start training by pressing the Play button in the Unity Editor.
+[INFO] Connected to Unity environment with package version 2.3.0-exp.2 and communication version 1.5.0
+[INFO] Connected new brain: HideAndSeekAgent?team=0
+[INFO] Connected new brain: HideAndSeekAgent?team=1
+[INFO] Hyperparameters for behavior name HideAndSeekAgent: 
+        trainer_type:   ppo
+        hyperparameters:
+          batch_size:   2048
+          buffer_size:  20480
+          learning_rate:        0.0003
+          beta: 0.005
+          epsilon:      0.2
+          lambd:        0.95
+          num_epoch:    3
+          shared_critic:        False
+          learning_rate_schedule:       linear
+          beta_schedule:        linear
+          epsilon_schedule:     linear
+        network_settings:
+          normalize:    False
+          hidden_units: 128
+          num_layers:   2
+          vis_encode_type:      simple
+          memory:       None
+          goal_conditioning_type:       hyper
+          deterministic:        False
+        reward_signals:
+          extrinsic:
+            gamma:      0.99
+            strength:   1.0
+            network_settings:
+              normalize:        False
+              hidden_units:     128
+              num_layers:       2
+              vis_encode_type:  simple
+              memory:   None
+              goal_conditioning_type:   hyper
+              deterministic:    False
+        init_path:      None
+        keep_checkpoints:       5
+        checkpoint_interval:    500000
+        max_steps:      5000000
+        time_horizon:   2048
+        summary_freq:   10000
+        threaded:       True
+        self_play:      None
+        behavioral_cloning:     None
+[WARNING] Your environment contains multiple teams, but PPOTrainer does not support adversarial games. Enable self-play to                     train adversarial games.
+[WARNING] An agent recieved a Group Reward, but you are not using a multi-agent trainer. Please use the POCA trainer for best results.
+[INFO] HideAndSeekAgent. Step: 10000. Time Elapsed: 39.319 s. Mean Reward: -0.078. Std of Reward: 0.736. Training.
+[INFO] HideAndSeekAgent. Step: 20000. Time Elapsed: 56.886 s. Mean Reward: -0.068. Std of Reward: 0.668. Training.
+[INFO] HideAndSeekAgent. Step: 30000. Time Elapsed: 67.964 s. Mean Reward: -0.051. Std of Reward: 0.636. Training.
+[INFO] HideAndSeekAgent. Step: 40000. Time Elapsed: 75.190 s. Mean Reward: -0.088. Std of Reward: 0.631. Training.
+[INFO] HideAndSeekAgent. Step: 50000. Time Elapsed: 83.165 s. Mean Reward: -0.082. Std of Reward: 0.651. Training.
+[INFO] HideAndSeekAgent. Step: 60000. Time Elapsed: 90.336 s. Mean Reward: -0.090. Std of Reward: 0.699. Training.
+[INFO] HideAndSeekAgent. Step: 70000. Time Elapsed: 100.344 s. Mean Reward: -0.039. Std of Reward: 0.723. Training.
+[INFO] HideAndSeekAgent. Step: 80000. Time Elapsed: 107.667 s. Mean Reward: -0.042. Std of Reward: 0.715. Training.
+[INFO] HideAndSeekAgent. Step: 90000. Time Elapsed: 115.972 s. Mean Reward: -0.139. Std of Reward: 0.676. Training.
+[INFO] HideAndSeekAgent. Step: 100000. Time Elapsed: 123.087 s. Mean Reward: -0.069. Std of Reward: 0.682. Training.
+[INFO] HideAndSeekAgent. Step: 110000. Time Elapsed: 133.372 s. Mean Reward: -0.067. Std of Reward: 0.677. Training.
+[INFO] HideAndSeekAgent. Step: 120000. Time Elapsed: 143.201 s. Mean Reward: -0.090. Std of Reward: 0.672. Training.
+[INFO] HideAndSeekAgent. Step: 130000. Time Elapsed: 153.590 s. Mean Reward: -0.095. Std of Reward: 0.770. Training.
+[INFO] HideAndSeekAgent. Step: 140000. Time Elapsed: 158.942 s. Mean Reward: -0.017. Std of Reward: 0.766. Training.
+[INFO] HideAndSeekAgent. Step: 150000. Time Elapsed: 166.375 s. Mean Reward: -0.024. Std of Reward: 0.784. Training.
+[INFO] HideAndSeekAgent. Step: 160000. Time Elapsed: 176.641 s. Mean Reward: -0.132. Std of Reward: 0.780. Training.
+[INFO] HideAndSeekAgent. Step: 170000. Time Elapsed: 183.998 s. Mean Reward: 0.028. Std of Reward: 0.770. Training.
+[INFO] HideAndSeekAgent. Step: 180000. Time Elapsed: 192.477 s. Mean Reward: -0.102. Std of Reward: 0.714. Training.
+[INFO] HideAndSeekAgent. Step: 190000. Time Elapsed: 199.598 s. Mean Reward: -0.106. Std of Reward: 0.793. Training.
+[INFO] HideAndSeekAgent. Step: 200000. Time Elapsed: 209.395 s. Mean Reward: 0.131. Std of Reward: 0.777. Training.
+[INFO] HideAndSeekAgent. Step: 210000. Time Elapsed: 216.578 s. Mean Reward: -0.061. Std of Reward: 0.816. Training.
+[INFO] HideAndSeekAgent. Step: 220000. Time Elapsed: 226.428 s. Mean Reward: -0.094. Std of Reward: 0.746. Training.
+[INFO] HideAndSeekAgent. Step: 230000. Time Elapsed: 232.929 s. Mean Reward: 0.018. Std of Reward: 0.866. Training.
+[INFO] HideAndSeekAgent. Step: 240000. Time Elapsed: 242.992 s. Mean Reward: -0.132. Std of Reward: 0.821. Training.
+[INFO] HideAndSeekAgent. Step: 250000. Time Elapsed: 250.159 s. Mean Reward: 0.147. Std of Reward: 0.794. Training.
+[INFO] HideAndSeekAgent. Step: 260000. Time Elapsed: 259.945 s. Mean Reward: -0.131. Std of Reward: 0.818. Training.
+[INFO] HideAndSeekAgent. Step: 270000. Time Elapsed: 265.215 s. Mean Reward: -0.062. Std of Reward: 0.838. Training.
+[INFO] HideAndSeekAgent. Step: 280000. Time Elapsed: 272.538 s. Mean Reward: -0.075. Std of Reward: 0.882. Training.
+[INFO] HideAndSeekAgent. Step: 290000. Time Elapsed: 282.521 s. Mean Reward: -0.066. Std of Reward: 0.913. Training.
+[INFO] HideAndSeekAgent. Step: 300000. Time Elapsed: 299.392 s. Mean Reward: 0.193. Std of Reward: 0.882. Training.
+[INFO] HideAndSeekAgent. Step: 310000. Time Elapsed: 358.297 s. Mean Reward: -0.027. Std of Reward: 0.823. Training.
+[INFO] HideAndSeekAgent. Step: 320000. Time Elapsed: 421.567 s. Mean Reward: -0.030. Std of Reward: 0.907. Training.
+[INFO] HideAndSeekAgent. Step: 330000. Time Elapsed: 510.764 s. Mean Reward: -0.036. Std of Reward: 0.840. Training.
 ```
-Also:
-```
-python vis/sidechannel_receiver.py --out-dir sc_output --tb-logdir results/sc_summaries
-```
-
-
-Where to put custom evaluation scripts
-
-- If you want richer post-processing (win-rate over episodes, percentile statistics), periodically export the tensorboard scalars or parse the `progress.csv`/event files in the `results/<run-id>` folder and run custom analysis scripts (Python + pandas, matplotlib/plotly).
-
-Automated evaluation and checkpoints
-
-- Use `checkpoint_interval` in the trainer config to save model checkpoints. You can run evaluation episodes (inference-only) against saved checkpoints to produce deterministic evaluation metrics (no exploration noise).
-- Consider adding a separate evaluation build that runs deterministic rollouts and writes a small JSON/CSV file with evaluation metrics for CI or automated reporting.
-
 
 # Evaluation Metrics in ML agents + Unity3D
 
-As mentioned in [[1]](https://github.com/mohammed1916/ml-agents/blob/2335e6fd5fb29f738548dba6ceea555f092a1412/docs/Training-ML-Agents.md), to have a configuration for Ml agents we must have the following definitions: 
+Inspired from [[1]](https://github.com/mohammed1916/ml-agents/blob/2335e6fd5fb29f738548dba6ceea555f092a1412/docs/Training-ML-Agents.md), the following config for PPO i used: 
 
 ```
 behaviors:
@@ -206,6 +300,10 @@ behaviors:
       swap_steps: 2000
       team_change: 100000
 ```
+
+
+# Output
+## Tensorboard
 
 # References
 
