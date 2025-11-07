@@ -99,6 +99,36 @@ Example workflow to run and view metrics:
 
 ```powershell
 # Start training (from project folder containing trainer_config)
+mlagents-learn config/ppo_trainer.yaml --run-id=run6 --train --no-graphics
+
+# In another shell, start tensorboard pointed to results
+tensorboard --logdir results
+```
+Also:
+```
+python vis/sidechannel_receiver.py --out-dir sc_output --tb-logdir results/sc_summaries
+```
+
+
+Where to put custom evaluation scripts
+
+- If you want richer post-processing (win-rate over episodes, percentile statistics), periodically export the tensorboard scalars or parse the `progress.csv`/event files in the `results/<run-id>` folder and run custom analysis scripts (Python + pandas, matplotlib/plotly).
+
+Automated evaluation and checkpoints
+
+- Use `checkpoint_interval` in the trainer config to save model checkpoints. You can run evaluation episodes (inference-only) against saved checkpoints to produce deterministic evaluation metrics (no exploration noise).
+- Consider adding a separate evaluation build that runs deterministic rollouts and writes a small JSON/CSV file with evaluation metrics for CI or automated reporting.
+
+
+
+https://github.com/user-attachments/assets/23b1d7ab-a707-4297-bf26-e6bc47aa3a65
+
+
+
+---
+
+```powershell
+# Start training (from project folder containing trainer_config)
 mlagents-learn config/ppo_trainer.yaml --run-id=run2 --train --no-graphicsmlagents-learn config/ppo_trainer.yaml --run-id=run2 --train --no-graphics
 C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\torch_utils\torch.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
