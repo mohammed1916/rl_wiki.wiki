@@ -137,7 +137,7 @@ Also we can visulise multiple graphs while having the trajectory visualisation f
 
 ![subplot (Small)](https://github.com/user-attachments/assets/6b7950ee-daa5-4315-8f86-7f88fa7d90f6)
 
-and also generate seprate graph if needed:
+and also generate separate graph if needed:
 
 ![sep_graph](https://github.com/user-attachments/assets/7bef3ef4-42a5-4f50-ab57-48aaf56283aa)
 
