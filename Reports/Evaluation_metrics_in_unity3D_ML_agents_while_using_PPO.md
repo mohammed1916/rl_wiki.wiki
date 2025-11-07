@@ -11,6 +11,10 @@ AI Engineer 1
 Find How to calculate apply each evaluation metrics in unity3D mL agents , while using PPO .
 
 ---
+Overview:
+A Custom model was created to be trained with PPO configuration and the Evaluation metrics for PPO as mentioned in report were logged in ML agent library with Unity 3d, and visualised in Tensorboard as shown in the following Report. 
+
+---
 
 ### How to calculate and apply evaluation metrics (practical)
 
