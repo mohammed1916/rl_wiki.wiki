@@ -135,12 +135,11 @@ Sample Episode visualisation html can be found here: [html](ppo/PPO.html)
 
 Also we can visulise multiple graphs while having the trajectory visualisation for debugging
 
-
-![metrics_vis](https://github.com/user-attachments/assets/8377efb6-3366-403e-9dfa-7c40222e0465)
+![subplot (Small)](https://github.com/user-attachments/assets/6b7950ee-daa5-4315-8f86-7f88fa7d90f6)
 
 and also generate seprate graph if needed:
 
-<img width="2482" height="1525" alt="sep_graph" src="https://github.com/user-attachments/assets/9e6465fb-2024-456a-9892-89f4d78ae036" />
+![sep_graph](https://github.com/user-attachments/assets/7bef3ef4-42a5-4f50-ab57-48aaf56283aa)
 
 # References
 
