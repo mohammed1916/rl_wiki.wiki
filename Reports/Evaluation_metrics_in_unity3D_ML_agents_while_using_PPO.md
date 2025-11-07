@@ -76,7 +76,7 @@ public class PPOAgent : Agent
 }
 ```
 
-I choosed [2] https://github.com/mohammed1916/unity-hide-and-seek.git for implementing PPO.
+I choosed [2] https://github.com/mohammed1916/unity-hide-and-seek.git for implementing PPO. The ```dev``` branch has my contributions.
 
 
 
