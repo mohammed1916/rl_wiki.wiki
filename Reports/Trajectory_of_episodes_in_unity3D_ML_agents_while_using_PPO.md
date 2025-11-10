@@ -39,7 +39,14 @@ In the repo, the following parametrers/metrics were logged with "Average" as def
    - Trajectories/AverageEpisodicReward
    - Trajectories/TeamReward
    - Trajectories/Agent/{safeName}/CumulativeReward
-  
+
+The above mentioned values were logged, but they had a static value. I believe it was a problem with protobuf(serialisation/deserialisation).
+---
+
+Observations for trajectories were stored using the SummaryWriter with an editable install of MLagents, in https://github.com/mohammed1916/ml-agents/tree/m_dev
+
+<img width="2490" height="1531" alt="image" src="https://github.com/user-attachments/assets/50d8571c-0fa7-46d0-a15d-62828e91754a" />
+
 
 For inference run the following:
 
