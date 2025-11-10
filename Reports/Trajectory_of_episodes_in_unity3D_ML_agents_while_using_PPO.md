@@ -25,7 +25,7 @@ This object has ```StatAggregationMethod``` (variable not be confused with its n
 3. Sum
 4. Histogram
 
-In the repo, the following parametrers/metrics were logged:
+In the repo, the following parametrers/metrics were logged with "Average" as default:
 
 1. Per-step samples (trajectory):
     - AgentTrajectory.positions — time-ordered list of world positions (SerializableVector3 {x,y,z}) for each tracked agent. Positions are appended when agents call TrajectoryLogger.RecordAgentStep (AgentActions.FixedUpdate calls it each physics step).
@@ -39,7 +39,52 @@ In the repo, the following parametrers/metrics were logged:
    - Trajectories/AverageEpisodicReward
    - Trajectories/TeamReward
    - Trajectories/Agent/{safeName}/CumulativeReward
+  
 
+For inference run the following:
+
+```
+mlagents-learn config/ppo_trainer.yaml --run-id=test_run --inference
+```
+
+
+Errors unrelated to code which might occur due to resource constraints:
+
+```
+Traceback (most recent call last):
+  File "C:\Users\BBBS-AI-01\.conda\envs\py10\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\BBBS-AI-01\.conda\envs\py10\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\BBBS-AI-01\.conda\envs\py10\Scripts\mlagents-learn.exe\__main__.py", line 6, in <module>
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\trainers\learn.py", line 264, in main
+    run_cli(parse_command_line())
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\trainers\learn.py", line 260, in run_cli
+    run_training(run_seed, options, num_areas)
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\trainers\learn.py", line 136, in run_training
+    tc.start_learning(env_manager)
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents-envs\mlagents_envs\timers.py", line 305, in wrapped
+    return func(*args, **kwargs)
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\trainers\trainer_controller.py", line 172, in start_learning
+    self._reset_env(env_manager)
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents-envs\mlagents_envs\timers.py", line 305, in wrapped
+    return func(*args, **kwargs)
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\trainers\trainer_controller.py", line 105, in _reset_env
+    env_manager.reset(config=new_config)
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\trainers\env_manager.py", line 68, in reset
+    self.first_step_infos = self._reset_env(config)
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\trainers\subprocess_env_manager.py", line 446, in _reset_env
+    ew.previous_step = EnvironmentStep(ew.recv().payload, ew.worker_id, {}, {})
+  File "C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\trainers\subprocess_env_manager.py", line 101, in recv
+    raise env_exception
+mlagents_envs.exception.UnityTimeOutException: The Unity environment took too long to respond. Make sure that :
+         The environment does not need user interaction to launch
+         The Agents' Behavior Parameters > Behavior Type is set to "Default"
+         The environment and the Python interface have compatible versions.
+         If you're running on a headless server without graphics support, turn off display by either passing --no-graphics option or build your Unity executable as server build.
+```
+
+Rerunning with proper resources executed without any problems
 
 # References
 
