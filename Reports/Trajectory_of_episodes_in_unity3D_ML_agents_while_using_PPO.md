@@ -43,7 +43,7 @@ In the repo, the following parametrers/metrics were logged with "Average" as def
 The above mentioned values were logged, but they had a static value. I believe it was a problem with protobuf(serialisation/deserialisation).
 ---
 
-Observations for trajectories were stored using the SummaryWriter with an editable install of MLagents, in https://github.com/mohammed1916/ml-agents/tree/m_dev
+However I managed to log Observations in editable versoin of ML agents: https://github.com/Unity-Technologies/ml-agents/blob/develop/ml-agents/mlagents/trainers/agent_processor.py for trajectories were stored using the SummaryWriter with an editable install of MLagents, in https://github.com/mohammed1916/ml-agents/tree/m_dev
 
 <img width="2490" height="1531" alt="image" src="https://github.com/user-attachments/assets/50d8571c-0fa7-46d0-a15d-62828e91754a" />
 
