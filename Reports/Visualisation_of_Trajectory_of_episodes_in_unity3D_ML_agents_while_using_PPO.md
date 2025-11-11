@@ -40,7 +40,7 @@ If the observation can be reshaped into chunks of 8 features per teammate, we lo
 [PosX, PosY, PosZ, Rot, VelX, VelY, VelZ, WasCaptured]
 ```
 
-The following is the visualisation for per episode trajectory:
+The following image shows the generated npz tragectories in "episode_{episode_idx}_agent_*tm*.npz" format for per episode trajectory in the sidebar:
 <img width="1874" height="1401" alt="image" src="https://github.com/user-attachments/assets/e1810e21-cb8b-4cbe-a17d-f33fe5e4565f" />
 
 The trajectories for agents having non zero values are as follows:
