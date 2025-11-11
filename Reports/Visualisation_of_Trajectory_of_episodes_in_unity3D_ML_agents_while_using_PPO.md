@@ -34,7 +34,11 @@ Each wall cube drawn by Gizmos.DrawCube() will be at:
 | Back  | `(0, 1, -10)`                                   | `(20, 2, 0.25)` |
 | Front | `(0, 1, +10)`                                   | `(20, 2, 0.25)` |
 
-
+In ```ml-agents > mlagents > trainers > agent_processor.py > AgentProcessor```[[AgentProcessor](https://github.com/mohammed1916/ml-agents/blob/release_23/ml-agents/mlagents/trainers/agent_processor.py)]  
+If the observation can be reshaped into chunks of 8 features per teammate, we log these as team-member feature vectors, such as:
+```
+[PosX, PosY, PosZ, Rot, VelX, VelY, VelZ, WasCaptured]
+```
 
 
 
