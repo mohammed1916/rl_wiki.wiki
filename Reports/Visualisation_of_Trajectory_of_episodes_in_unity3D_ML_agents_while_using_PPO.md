@@ -44,10 +44,24 @@ If the observation can be reshaped into chunks of 8 features per teammate, we lo
 
 ## Terminal Cmds:
 
+For training:
+
+```
+mlagents-learn config/ppo_trainer.yaml --run-id=run26
+```
+
 For inference run the following:
 
 ```
 mlagents-learn config/ppo_trainer.yaml --run-id=test_run --inference
+```
+
+For Visualisatoion
+```
+python vis/load_unity_trajectories_npz.py -i trajectory_logs
+```
+```
+python vis/plot_episode_npz_plotly.py -i trajectory_logs/episode_3.npz -o vis_output1/episode_3.html --show
 ```
 
 # References
