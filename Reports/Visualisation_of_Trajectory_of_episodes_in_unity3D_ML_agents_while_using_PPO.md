@@ -41,7 +41,41 @@ If the observation can be reshaped into chunks of 8 features per teammate, we lo
 ```
 
 The following image shows the generated npz tragectories in "episode_{episode_idx}_agent_*tm*.npz" format for per episode trajectory in the sidebar:
+
+---
+
+episode_0_agent_agent_0-0_tm0.npz <br>
+episode_0_agent_agent_0-1_tm0.npz <br>
+episode_0_agent_agent_0-2_tm0.npz <br>
+episode_0_agent_agent_0-3_tm0.npz <br>
+episode_0_agent_agent_0-4_tm0.npz <br>
+episode_0_agent_agent_0-5_tm0.npz <br>
+episode_0.npz <br>
+episode_1_agent_agent_0-1_tm0.npz <br>
+episode_1_agent_agent_0-4 tm0.npz <br>
+episode_l .npz <br>
+episode_2_agent_agent_0-2_tm0.npz <br>
+episode_2_agent_agent_0-5_tm0.npz <br>
+episode_2.npz <br>
+episode_3_agent_agent_0-0_tm0.npz <br>
+episode_3_agent_agent_0-1_tm0.npz <br>
+episode_3_agent_agent_0-2_tm0.npz <br>
+episode_3_agent_agent_0-3_tm0.npz <br>
+episode_3_agent_agent_0-4_tm0.npz <br>
+episode_3_agent_agent_0-5_tm0.npz <br>
+episode_3.npz <br>
+episode_4_agent_agent_0-1_tm0.npz <br>
+episode_4_agent_agent_0-4 tm0.npz <br>
+episode_4.npz <br>
+episode_5_agent_agent_0-2_tm0.npz <br>
+episode_5_agent_agent_0-5_tm0.npz <br>
+episode_5.npz <br>
+
+---
+
 <img width="1874" height="1401" alt="image" src="https://github.com/user-attachments/assets/e1810e21-cb8b-4cbe-a17d-f33fe5e4565f" />
+
+---
 
 The trajectories for agents having non zero values are as follows:
 
