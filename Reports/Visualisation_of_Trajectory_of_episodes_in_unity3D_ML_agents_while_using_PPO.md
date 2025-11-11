@@ -69,10 +69,14 @@ For inference run the following:
 mlagents-learn config/ppo_trainer.yaml --run-id=test_run --inference
 ```
 
-For Visualisatoion
+For Visualisation
 ```
 python vis/load_unity_trajectories_npz.py -i trajectory_logs
 ```
+
+
+The outputs are shown over here with html generated files using the command mentioned below: https://github.com/mohammed1916/unity-hide-and-seek/commit/4b77c60d2cb1ec33b704bee3afa0e43987ce7ac1
+
 ```
 python vis/plot_episode_npz_plotly.py -i trajectory_logs/episode_3.npz -o vis_output1/episode_3.html --show
 ```
