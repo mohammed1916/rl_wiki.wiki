@@ -137,7 +137,8 @@ https://github.com/user-attachments/assets/23b1d7ab-a707-4297-bf26-e6bc47aa3a65
 
 ```powershell
 # Start training (from project folder containing trainer_config)
-mlagents-learn config/ppo_trainer.yaml --run-id=run2 --train --no-graphicsmlagents-learn config/ppo_trainer.yaml --run-id=run2 --train --no-graphics
+mlagents-learn config/ppo_trainer.yaml --run-id=run2 --train --no-graphics
+
 C:\Users\BBBS-AI-01\d\rl\ml-agents\ml-agents\mlagents\torch_utils\torch.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 C:\Users\BBBS-AI-01\.conda\envs\py10\lib\site-packages\torch\__init__.py:1236: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\tensor\python_tensor.cpp:436.)    
