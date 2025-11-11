@@ -40,9 +40,22 @@ If the observation can be reshaped into chunks of 8 features per teammate, we lo
 [PosX, PosY, PosZ, Rot, VelX, VelY, VelZ, WasCaptured]
 ```
 
+The following is the visualisation for per episode trajectory:
+<img width="1874" height="1401" alt="image" src="https://github.com/user-attachments/assets/e1810e21-cb8b-4cbe-a17d-f33fe5e4565f" />
+
+The trajectories for agents having non zero values are as follows:
+
+![trajectory](https://github.com/user-attachments/assets/fcf55351-4505-4fda-ad35-c81bd58fd701)
+
+Cmd:
+```
+python vis/plot_multi_agent_episode_npz_plotly.py -d trajectory_logs -e 0 --show
+Out:
+Saved 3D animation: trajectory_logs\episode_0_plot.html
+```
 
 
-## Terminal Cmds:
+## Aux Terminal Cmds:
 
 For training:
 
