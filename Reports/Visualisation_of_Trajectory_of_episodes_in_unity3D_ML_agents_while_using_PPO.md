@@ -16,6 +16,29 @@ I am using Unity Hide and seek git repo [[1](https://github.com/mohammed1916/uni
 
 ### Visualization of Trajectories
 
+Bounds:
+Play area covers a square from -10 to +10 units around the center along both X and Z, as defined in ```Assets > Scripts > C GameController.cs > GameController```[[Game Controller](https://github.com/mohammed1916/unity-hide-and-seek/blob/dev/Assets/Scripts/GameController.cs)] 
+
+Thus the range of PosX, PosY, PosZ, will be within:
+| Axis  | Range                        | Description                                 |
+| ----- | ---------------------------- | ------------------------------------------- |
+| **X** | `[cx - 10, cx + 10]`         | Left/right extent                           |
+| **Z** | `[cz - 10, cz + 10]`         | Forward/back extent                         |
+| **Y** | ~`0 to 2` (from cube height) | Wall visualization height, not arena height |
+
+Each wall cube drawn by Gizmos.DrawCube() will be at:
+| Wall  | Center (local offset from `transform.position`) | Size (W,H,D)    |
+| ----- | ----------------------------------------------- | --------------- |
+| Left  | `(-10, 1, 0)`                                   | `(0.25, 2, 20)` |
+| Right | `(+10, 1, 0)`                                   | `(0.25, 2, 20)` |
+| Back  | `(0, 1, -10)`                                   | `(20, 2, 0.25)` |
+| Front | `(0, 1, +10)`                                   | `(20, 2, 0.25)` |
+
+
+
+
+
+## Terminal Cmds:
 
 For inference run the following:
 
@@ -23,11 +46,12 @@ For inference run the following:
 mlagents-learn config/ppo_trainer.yaml --run-id=test_run --inference
 ```
 
-
-
 # References
+The following are the references used in this report:
 
-[1] https://github.com/mohammed1916/unity-hide-and-seek.git dev branch
+[1] https://github.com/mohammed1916/unity-hide-and-seek.git dev branch <br>
+[2] [[Game Controller](https://github.com/mohammed1916/unity-hide-and-seek/blob/dev/Assets/Scripts/GameController.cs)] 
+
 ---
 
 End of Report for 11-11-2025
