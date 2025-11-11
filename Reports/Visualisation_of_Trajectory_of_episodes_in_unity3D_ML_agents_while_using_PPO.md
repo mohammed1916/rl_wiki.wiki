@@ -11,6 +11,10 @@ AI Engineer 1
 Find How to Visualise the integrated Trajectory logging in unity3D mL agents, while using PPO.
 
 ---
+Generated (*.npz) file per agent per episodes and while visualizing, combined all agents per episodes and displayed in a timeline in html page.
+The following report also contains few of the relevant info, which I felt to include for context of my approach.
+
+---
 
 I am using Unity Hide and seek git repo [[1](https://github.com/mohammed1916/unity-hide-and-seek.git)] for the following implementation
 
