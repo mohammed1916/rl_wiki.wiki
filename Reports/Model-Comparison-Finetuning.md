@@ -25,6 +25,48 @@ I am using Unity Hide and seek git repo [[1](https://github.com/mohammed1916/uni
 
 ### Model Training/Finetuning
 
+#### Steps to Reproduce: 
+
+Installation Reference guide:
+
+```pip install mlflow```
+
+Previously I had been using single PPO trainer for the agents in teams, which effectively is per agent, but since all agents are assigned the same behavior, they all share the same policy. This is also called a global/shared policy—all hiders and seekers (if assigned the same behavior) learn together:
+
+```
+behaviors:
+  # Define a reusable PPO base config and then map it to the behavior names
+  default_ppo: &default_ppo
+    trainer_type: ppo
+    # max_steps: 5000000
+    max_steps: 5000
+    time_horizon: 2048
+    # summary_freq: 10000
+    summary_freq: 1
+    keep_checkpoints: 5
+    threaded: true
+    hyperparameters:
+      batch_size: 2048
+      buffer_size: 20480
+      learning_rate: 0.0003
+      beta: 5.0e-3
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 10
+    network_settings:
+      normalize: false
+      hidden_units: 128
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+  HideAndSeekBehavior: *default_ppo
+  HideAndSeekAgent: *default_ppo
+
+```
+
+ Thus, to have zero sum scenario, several updated were made which is documented in the word files present in the code page.
 
 ## Aux Terminal Cmds:
 
